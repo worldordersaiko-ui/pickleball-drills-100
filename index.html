@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ピックルボール練習ドリル100</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --primary: #2E7D32;
+      --primary-dark: #1B5E20;
+      --primary-light: #4CAF50;
+      --accent: #C8E600;
+      --accent-dark: #9EAD00;
+      --bg: #F5F7F0;
+      --card-bg: #FFFFFF;
+      --text: #1A1A2E;
+      --text-light: #666666;
+      --border: #E8E8E8;
+      --beginner: #4CAF50;
+      --intermediate: #FF9800;
+      --advanced: #E53935;
+      --radius: 14px;
+      --shadow: 0 2px 12px rgba(0,0,0,0.06);
+      --shadow-hover: 0 12px 32px rgba(0,0,0,0.12);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: linear-gradient(135deg, #0D3B0F 0%, #1B5E20 30%, #2E7D32 60%, #00695C 100%);
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+      padding: 2rem;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle at 30% 40%, rgba(200,230,0,0.08) 0%, transparent 50%),
+                  radial-gradient(circle at 70% 60%, rgba(0,150,136,0.1) 0%, transparent 50%);
+      animation: heroShift 20s ease-in-out infinite alternate;
+    }
+
+    @keyframes heroShift {
+      0% { transform: translate(0, 0); }
+      100% { transform: translate(5%, -3%); }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 800px;
+    }
+
+    .hero-icon {
+      width: 100px;
+      height: 100px;
+      margin: 0 auto 1.5rem;
+      background: rgba(200,230,0,0.15);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      animation: bounce 3s ease-in-out infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.8rem);
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+
+    .hero h1 span {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--accent), #E8F500);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero p {
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      opacity: 0.85;
+      max-width: 600px;
+      margin: 0 auto 2rem;
+      line-height: 1.8;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 1rem 2.5rem;
+      background: var(--accent);
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 1.1rem;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+    }
+
+    .hero-cta:hover {
+      background: #E8F500;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(200,230,0,0.3);
+    }
+
+    .hero-cta svg { transition: transform 0.3s ease; }
+    .hero-cta:hover svg { transform: translateY(3px); }
+
+    /* ===== STATS BAR ===== */
+    .stats-bar {
+      background: var(--primary-dark);
+      color: #fff;
+      padding: 1.5rem 2rem;
+    }
+
+    .stats-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      text-align: center;
+    }
+
+    .stat-item .stat-num {
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--accent);
+    }
+
+    .stat-item .stat-label {
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+
+    /* ===== FILTER BAR ===== */
+    .filter-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 2rem;
+      transition: box-shadow 0.3s ease;
+    }
+
+    .filter-bar.scrolled {
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    }
+
+    .filter-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .filter-row {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: nowrap;
+    }
+
+    .filter-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-light);
+      white-space: nowrap;
+      min-width: 60px;
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1;
+      max-width: 400px;
+    }
+
+    .search-wrap svg {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-light);
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 0.7rem 1rem 0.7rem 2.8rem;
+      border: 2px solid var(--border);
+      border-radius: 50px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.3s ease;
+      background: #fff;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary-light);
+    }
+
+    .filter-scroll {
+      display: flex;
+      gap: 0.5rem;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      flex: 1;
+    }
+
+    .filter-scroll::-webkit-scrollbar { display: none; }
+
+    .filter-btn {
+      padding: 0.45rem 1rem;
+      border: 2px solid var(--border);
+      border-radius: 50px;
+      background: #fff;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.25s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .diff-btn.active[data-diff="初級"] { background: var(--beginner); border-color: var(--beginner); }
+    .diff-btn.active[data-diff="中級"] { background: var(--intermediate); border-color: var(--intermediate); }
+    .diff-btn.active[data-diff="上級"] { background: var(--advanced); border-color: var(--advanced); }
+
+    .results-count {
+      max-width: 1400px;
+      margin: 1.5rem auto 0.5rem;
+      padding: 0 2rem;
+      font-size: 0.9rem;
+      color: var(--text-light);
+      font-weight: 600;
+    }
+
+    /* ===== DRILLS GRID ===== */
+    .drills-section {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 1rem 2rem 4rem;
+    }
+
+    .drills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 1.25rem;
+    }
+
+    /* ===== DRILL CARD ===== */
+    .drill-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      opacity: 0;
+      transform: translateY(20px);
+      border-top: 4px solid var(--primary-light);
+    }
+
+    .drill-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.5s ease, transform 0.5s ease, box-shadow 0.3s ease;
+    }
+
+    .drill-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .drill-card.visible:hover {
+      transform: translateY(-4px);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.1rem 1.25rem 0;
+    }
+
+    .category-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.25rem 0.75rem;
+      border-radius: 50px;
+      background: rgba(46,125,50,0.08);
+      color: var(--primary);
+    }
+
+    .diff-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.25rem 0.7rem;
+      border-radius: 50px;
+      color: #fff;
+    }
+
+    .diff-badge.初級 { background: var(--beginner); }
+    .diff-badge.中級 { background: var(--intermediate); }
+    .diff-badge.上級 { background: var(--advanced); }
+
+    .card-body {
+      padding: 0.75rem 1.25rem 1.25rem;
+    }
+
+    .card-body h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      line-height: 1.4;
+    }
+
+    .card-body .desc {
+      font-size: 0.88rem;
+      color: var(--text-light);
+      margin-bottom: 0.75rem;
+      line-height: 1.7;
+    }
+
+    .card-points {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .card-points li {
+      font-size: 0.82rem;
+      padding-left: 1.2rem;
+      position: relative;
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .card-points li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0.5em;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-dark);
+    }
+
+    .drill-number {
+      font-size: 0.72rem;
+      color: var(--text-light);
+      opacity: 0.5;
+      padding: 0 1.25rem 0.5rem;
+      text-align: right;
+    }
+
+    /* ===== YOUTUBE LINK ===== */
+    .yt-link {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin: 0 1.25rem 1rem;
+      padding: 0.55rem 1rem;
+      background: linear-gradient(135deg, #FF0000, #CC0000);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      transition: all 0.25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .yt-link::before {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%;
+      width: 100%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+      transition: left 0.5s ease;
+    }
+
+    .yt-link:hover::before { left: 100%; }
+
+    .yt-link:hover {
+      background: linear-gradient(135deg, #FF3333, #FF0000);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(255,0,0,0.35);
+    }
+
+    .yt-link svg { flex-shrink: 0; }
+
+    .yt-link-text { flex: 1; }
+    .yt-link-sub {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 400;
+      opacity: 0.85;
+    }
+
+    /* ===== EXTRA ANIMATIONS ===== */
+    @keyframes floatBall {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      33% { transform: translateY(-18px) rotate(60deg); }
+      66% { transform: translateY(-8px) rotate(120deg); }
+    }
+
+    @keyframes shimmer {
+      0% { background-position: -400px 0; }
+      100% { background-position: 400px 0; }
+    }
+
+    @keyframes countUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes wave {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.85); opacity: 0; }
+      60% { transform: scale(1.04); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* Floating pickleball decorations in hero */
+    .hero-balls {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .hball {
+      position: absolute;
+      border-radius: 50%;
+      border: 2px solid rgba(200,230,0,0.25);
+      animation: floatBall linear infinite;
+    }
+
+    .hball::after {
+      content: '';
+      position: absolute;
+      inset: 20%;
+      border-radius: 50%;
+      border: 1px solid rgba(200,230,0,0.15);
+    }
+
+    /* Pickleball logo text in hero */
+    .hero-brand {
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--accent);
+      opacity: 0.9;
+      margin-bottom: 0.75rem;
+      padding: 0.3rem 1rem;
+      border: 1px solid rgba(200,230,0,0.3);
+      border-radius: 50px;
+      animation: popIn 0.6s ease 0.3s both;
+    }
+
+    /* Animated stats */
+    .stat-num {
+      animation: countUp 0.8s ease both;
+    }
+
+    .stat-item:nth-child(1) .stat-num { animation-delay: 0.1s; }
+    .stat-item:nth-child(2) .stat-num { animation-delay: 0.25s; }
+    .stat-item:nth-child(3) .stat-num { animation-delay: 0.4s; }
+
+    /* Card shine on hover */
+    .drill-card::after {
+      content: '';
+      position: absolute;
+      top: -50%; left: -60%;
+      width: 40%; height: 200%;
+      background: linear-gradient(105deg, transparent, rgba(255,255,255,0.08), transparent);
+      transition: left 0.5s ease;
+      pointer-events: none;
+    }
+
+    .drill-card { position: relative; }
+    .drill-card:hover::after { left: 130%; }
+
+    /* Wave section divider */
+    .wave-divider {
+      width: 100%;
+      overflow: hidden;
+      line-height: 0;
+      background: var(--primary-dark);
+    }
+
+    .wave-divider svg {
+      display: block;
+      width: 100%;
+    }
+
+    /* Filter bar entrance */
+    .filter-bar {
+      animation: countUp 0.4s ease 0.1s both;
+    }
+
+    /* Drill count badge pop */
+    .results-count {
+      animation: popIn 0.3s ease both;
+    }
+
+    /* ===== NO RESULTS ===== */
+    .no-results {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 4rem 2rem;
+      color: var(--text-light);
+    }
+
+    .no-results svg {
+      width: 64px;
+      height: 64px;
+      margin-bottom: 1rem;
+      opacity: 0.3;
+    }
+
+    .no-results p {
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      text-align: center;
+      padding: 2rem;
+      background: var(--primary-dark);
+      color: rgba(255,255,255,0.6);
+      font-size: 0.85rem;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      .drills-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .filter-row {
+        flex-wrap: wrap;
+      }
+
+      .search-wrap {
+        max-width: 100%;
+        width: 100%;
+      }
+
+      .filter-label {
+        min-width: auto;
+      }
+
+      .stats-inner {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.5rem;
+      }
+
+      .stat-item .stat-num {
+        font-size: 1.5rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero h1 { font-size: 1.8rem; }
+      .filter-bar { padding: 0.75rem 1rem; }
+      .drills-section { padding: 1rem 1rem 3rem; }
+    }
+
+    /* ===== CATEGORY COLORS ===== */
+    .drill-card[data-category="サーブ"] { border-top-color: #2196F3; }
+    .drill-card[data-category="リターン"] { border-top-color: #9C27B0; }
+    .drill-card[data-category="ボレー"] { border-top-color: #FF5722; }
+    .drill-card[data-category="ディンク"] { border-top-color: #00BCD4; }
+    .drill-card[data-category="ドロップショット"] { border-top-color: #E91E63; }
+    .drill-card[data-category="フットワーク"] { border-top-color: #FF9800; }
+    .drill-card[data-category="戦略・ポジショニング"] { border-top-color: #607D8B; }
+    .drill-card[data-category="ダブルス連携"] { border-top-color: #8BC34A; }
+    .drill-card[data-category="メンタル・試合運び"] { border-top-color: #673AB7; }
+    .drill-card[data-category="ウォームアップ"] { border-top-color: #009688; }
+
+    .drill-card[data-category="サーブ"] .category-badge { background: rgba(33,150,243,0.1); color: #1976D2; }
+    .drill-card[data-category="リターン"] .category-badge { background: rgba(156,39,176,0.1); color: #7B1FA2; }
+    .drill-card[data-category="ボレー"] .category-badge { background: rgba(255,87,34,0.1); color: #E64A19; }
+    .drill-card[data-category="ディンク"] .category-badge { background: rgba(0,188,212,0.1); color: #0097A7; }
+    .drill-card[data-category="ドロップショット"] .category-badge { background: rgba(233,30,99,0.1); color: #C2185B; }
+    .drill-card[data-category="フットワーク"] .category-badge { background: rgba(255,152,0,0.1); color: #F57C00; }
+    .drill-card[data-category="戦略・ポジショニング"] .category-badge { background: rgba(96,125,139,0.1); color: #455A64; }
+    .drill-card[data-category="ダブルス連携"] .category-badge { background: rgba(139,195,74,0.1); color: #558B2F; }
+    .drill-card[data-category="メンタル・試合運び"] .category-badge { background: rgba(103,58,183,0.1); color: #512DA8; }
+    .drill-card[data-category="ウォームアップ"] .category-badge { background: rgba(0,150,136,0.1); color: #00796B; }
+
+    /* back to top */
+    .back-to-top {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.3s ease;
+      z-index: 50;
+    }
+
+    .back-to-top.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .back-to-top:hover {
+      background: var(--primary-light);
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <section class="hero">
+    <!-- floating balls background -->
+    <div class="hero-balls">
+      <div class="hball" style="width:80px;height:80px;top:10%;left:8%;animation-duration:7s;animation-delay:0s;opacity:0.4"></div>
+      <div class="hball" style="width:50px;height:50px;top:20%;left:80%;animation-duration:5s;animation-delay:1s;opacity:0.3"></div>
+      <div class="hball" style="width:120px;height:120px;top:60%;left:5%;animation-duration:9s;animation-delay:2s;opacity:0.2"></div>
+      <div class="hball" style="width:60px;height:60px;top:75%;left:70%;animation-duration:6s;animation-delay:0.5s;opacity:0.35"></div>
+      <div class="hball" style="width:90px;height:90px;top:40%;left:90%;animation-duration:8s;animation-delay:3s;opacity:0.25"></div>
+      <div class="hball" style="width:40px;height:40px;top:85%;left:40%;animation-duration:4s;animation-delay:1.5s;opacity:0.3"></div>
+      <div class="hball" style="width:70px;height:70px;top:5%;left:50%;animation-duration:10s;animation-delay:0.8s;opacity:0.2"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-brand">Pickleball Practice Drills</div>
+      <h1>ピックルボール<br>練習ドリル<span>100</span></h1>
+      <p>初級から上級まで、10カテゴリー100種類の練習ドリルで<br>あなたのピックルボールスキルを劇的に向上させましょう</p>
+      <a href="#drills" class="hero-cta">
+        ドリルを見る
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- WAVE DIVIDER -->
+  <div class="wave-divider">
+    <svg viewBox="0 0 1440 60" preserveAspectRatio="none" height="50">
+      <path d="M0,40 C360,80 1080,0 1440,40 L1440,60 L0,60 Z" fill="#F5F7F0"/>
+    </svg>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-bar">
+    <div class="stats-inner">
+      <div class="stat-item"><div class="stat-num">100</div><div class="stat-label">ドリル</div></div>
+      <div class="stat-item"><div class="stat-num">10</div><div class="stat-label">カテゴリー</div></div>
+      <div class="stat-item"><div class="stat-num">3</div><div class="stat-label">難易度レベル</div></div>
+    </div>
+  </div>
+
+  <!-- FILTER -->
+  <div class="filter-bar" id="drills">
+    <div class="filter-inner">
+      <div class="filter-row">
+        <div class="search-wrap">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          <input type="text" class="search-input" placeholder="ドリルを検索..." id="searchInput">
+        </div>
+      </div>
+      <div class="filter-row">
+        <span class="filter-label">カテゴリ</span>
+        <div class="filter-scroll" id="categoryFilters">
+          <button class="filter-btn active" data-cat="すべて">すべて</button>
+          <button class="filter-btn" data-cat="サーブ">🎯 サーブ</button>
+          <button class="filter-btn" data-cat="リターン">↩️ リターン</button>
+          <button class="filter-btn" data-cat="ボレー">⚡ ボレー</button>
+          <button class="filter-btn" data-cat="ディンク">🎾 ディンク</button>
+          <button class="filter-btn" data-cat="ドロップショット">🪂 ドロップショット</button>
+          <button class="filter-btn" data-cat="フットワーク">👟 フットワーク</button>
+          <button class="filter-btn" data-cat="戦略・ポジショニング">🧠 戦略・ポジショニング</button>
+          <button class="filter-btn" data-cat="ダブルス連携">🤝 ダブルス連携</button>
+          <button class="filter-btn" data-cat="メンタル・試合運び">🧘 メンタル・試合運び</button>
+          <button class="filter-btn" data-cat="ウォームアップ">🔥 ウォームアップ</button>
+        </div>
+      </div>
+      <div class="filter-row">
+        <span class="filter-label">難易度</span>
+        <div class="filter-scroll" id="diffFilters">
+          <button class="filter-btn diff-btn active" data-diff="すべて">すべて</button>
+          <button class="filter-btn diff-btn" data-diff="初級">初級</button>
+          <button class="filter-btn diff-btn" data-diff="中級">中級</button>
+          <button class="filter-btn diff-btn" data-diff="上級">上級</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESULTS COUNT -->
+  <div class="results-count" id="resultsCount"></div>
+
+  <!-- DRILLS -->
+  <main class="drills-section">
+    <div class="drills-grid" id="drillsGrid"></div>
+  </main>
+
+  <!-- BACK TO TOP -->
+  <button class="back-to-top" id="backToTop" title="トップに戻る">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>&copy; 2026 ピックルボール練習ドリル100 — All rights reserved.</p>
+  </footer>
+
+  <script>
+    const drills = [
+      // ===== サーブ (1-10) =====
+      { id:1, name:"ベーシックサーブ", category:"サーブ", difficulty:"初級",
+        description:"アンダーハンドサーブの基本フォームを身につける。対角線のサービスエリアに安定して入れることを目標とする。",
+        points:["パドルを腰より下の位置でボールに当てる","身体の正面でコンタクトし振り子スイング","フォロースルーをターゲット方向に伸ばす"] },
+      { id:2, name:"ディープサーブ練習", category:"サーブ", difficulty:"初級",
+        description:"サーブをベースラインぎりぎりに深く入れるコントロール練習。相手のリターンを難しくする効果がある。",
+        points:["ベースラインから30cm以内を狙う","スイングスピードよりも角度を重視","目標エリアにコーンを置いて精度を確認"] },
+      { id:3, name:"サーブのコース打ち分け", category:"サーブ", difficulty:"初級",
+        description:"ワイド・センター・ボディの3コースへ打ち分ける練習。試合で配球の幅を広げるために重要。",
+        points:["足の向きとスタンスでコースを変える","各コース10球ずつローテーション","リズムを変えずにコースだけ変える意識"] },
+      { id:4, name:"パワーサーブ", category:"サーブ", difficulty:"中級",
+        description:"体重移動と腕のスイングスピードを使い、スピードのあるサーブを打つ。エースを狙う場面で活用。",
+        points:["後ろ足から前足への体重移動を大きくする","グリップを少しだけ強く握る","パワーと正確性のバランスを意識する"] },
+      { id:5, name:"スピンサーブ", category:"サーブ", difficulty:"中級",
+        description:"ボールに回転をかけ、バウンド後に変化するサーブを習得する。相手のリターンミスを誘える。",
+        points:["パドル面を斜めにしてブラッシングする","手首のスナップでスピン量を調整","低い弾道を意識して打つ"] },
+      { id:6, name:"ロブサーブ", category:"サーブ", difficulty:"中級",
+        description:"高い弾道でベースライン際に落とすロブサーブ。緩急をつける戦術として有効。",
+        points:["パドルを上に振り上げるスイング","最高点が3メートル以上になるように","風の影響を考慮してコースを調整"] },
+      { id:7, name:"サーブ&ダッシュ", category:"サーブ", difficulty:"上級",
+        description:"サーブを打った直後にキッチンラインまでダッシュし、ネット前でのポジション取りを練習する。",
+        points:["サーブのフォロースルー後すぐに走り出す","スプリットステップでネット前に止まる","3球目の処理まで含めて練習する"] },
+      { id:8, name:"プレッシャーサーブ", category:"サーブ", difficulty:"上級",
+        description:"試合終盤を想定し、プレッシャー下でのサーブ精度を鍛える。10球連続で入れるまで終わらない方式。",
+        points:["ミスしたらカウントをリセットする","ルーティンを毎回同じにする","呼吸を整えてからトスを上げる"] },
+      { id:9, name:"ターゲットサーブ", category:"サーブ", difficulty:"初級",
+        description:"コート上に置いたターゲット（コーンやタオル）を狙う精度重視のサーブ練習。",
+        points:["ターゲットは4箇所に配置","当てた回数を記録して上達を可視化","距離を徐々に小さくしていく"] },
+      { id:10, name:"連続サーブチャレンジ", category:"サーブ", difficulty:"上級",
+        description:"様々なコース・スピン・速度のサーブを連続で切り替えながら打つ総合練習。",
+        points:["ワイド→センター→ボディの順で交互に","スピン・フラット・ロブを混ぜる","各サーブ間のリズムを一定に保つ"] },
+
+      // ===== リターン (11-20) =====
+      { id:11, name:"ブロックリターン", category:"リターン", difficulty:"初級",
+        description:"相手のサーブに対しコンパクトなスイングで確実に返球するリターンの基礎。",
+        points:["バックスイングを極力小さくする","パドル面を安定させてブロック","深い返球を心がけてポジションを確保"] },
+      { id:12, name:"ディープリターン", category:"リターン", difficulty:"初級",
+        description:"リターンをベースライン際まで深く返し、相手の3球目攻撃を難しくする練習。",
+        points:["目標はベースライン50cm以内","ボールの頂点少し前で打つ","体重を前に乗せて打球方向に押す"] },
+      { id:13, name:"リターン後のポジショニング", category:"リターン", difficulty:"初級",
+        description:"リターンを打った後にキッチンラインまで移動する一連の動きを練習する。",
+        points:["リターン後すぐに前方へ移動開始","スプリットステップで止まる","パートナーと横並びになる位置を意識"] },
+      { id:14, name:"ドロップリターン", category:"リターン", difficulty:"中級",
+        description:"サーブに対してソフトなタッチでキッチン付近に落とすリターン。意表を突く戦術。",
+        points:["グリップを緩めてソフトタッチ","ネットすれすれの低い弾道を狙う","相手が後ろにいる時に有効"] },
+      { id:15, name:"クロスコートリターン", category:"リターン", difficulty:"中級",
+        description:"対角線方向に角度をつけたリターンで相手を走らせる練習。",
+        points:["身体の向きをクロス方向に設定","フォロースルーの方向で角度を調整","サイドラインぎりぎりを狙いすぎない"] },
+      { id:16, name:"ロブリターン", category:"リターン", difficulty:"中級",
+        description:"高い弾道のリターンで相手のネットプレーを封じ、時間を稼ぐ練習。",
+        points:["パドル面を上に向けて打ち上げる","相手のベースライン付近に落とす","風の影響を考慮して弾道を調整"] },
+      { id:17, name:"トップスピンリターン", category:"リターン", difficulty:"中級",
+        description:"リターンにトップスピンをかけ、バウンド後に跳ね上がるボールで攻める練習。",
+        points:["下から上へのスイング軌道","インパクト時に手首を返す","ネットの1m上を通す弾道を意識"] },
+      { id:18, name:"ボディショットリターン", category:"リターン", difficulty:"上級",
+        description:"相手の身体に向かってリターンし、ミスを誘う攻撃的なリターン練習。",
+        points:["利き手側の腰付近を狙う","スピードとコントロールのバランス","相手の反応が遅い場面で使う"] },
+      { id:19, name:"二段構えリターン", category:"リターン", difficulty:"上級",
+        description:"相手のサーブの種類に応じてフォアとバックを使い分ける判断力を鍛える練習。",
+        points:["ニュートラルな構えから瞬時に判断","フォアとバックの切り替えを素早く","予測と反応のトレーニングを両立"] },
+      { id:20, name:"アタックリターン", category:"リターン", difficulty:"上級",
+        description:"甘いサーブに対して強打で攻める攻撃的リターン。相手にプレッシャーをかける。",
+        points:["ステップインしてパワーを伝える","打点を前に取って攻撃的に打つ","リスクとリターンのバランスを見極める"] },
+
+      // ===== ボレー (21-30) =====
+      { id:21, name:"基本ボレー（フォア）", category:"ボレー", difficulty:"初級",
+        description:"フォアサイドのボレーの基本形を習得する。パドル面の安定とコンパクトなスイングを重視。",
+        points:["パドルを身体の前にセットする","手首を固定してブロック気味に打つ","ボールの後ろに入るフットワーク"] },
+      { id:22, name:"基本ボレー（バック）", category:"ボレー", difficulty:"初級",
+        description:"バックサイドのボレーの基本形。フォアとの切り替えも含めて練習する。",
+        points:["バックハンドグリップへの持ち替え","肘を少し曲げた状態をキープ","パドル面を相手に向けたまま打つ"] },
+      { id:23, name:"連続ボレー（壁打ち）", category:"ボレー", difficulty:"初級",
+        description:"壁を使った連続ボレー練習。リズムよく打ち続けることで安定感を養う。",
+        points:["壁から2m程度の距離で行う","50回連続を目標にする","フォアとバックを交互に打つ"] },
+      { id:24, name:"パンチボレー", category:"ボレー", difficulty:"中級",
+        description:"ネット前で攻撃的にボレーを打ち込む練習。決定力を高める。",
+        points:["ステップインしながら打つ","打点を前に取って力を伝える","オープンコートを狙って角度をつける"] },
+      { id:25, name:"ドロップボレー", category:"ボレー", difficulty:"中級",
+        description:"ボレーのタッチを使いネット際に短く落とす技術。緩急でポイントを取る。",
+        points:["インパクト直前にグリップを緩める","パドル面を上に向けてソフトに当てる","相手が後ろにいる時に使う"] },
+      { id:26, name:"ハイボレー", category:"ボレー", difficulty:"中級",
+        description:"頭上近くの高い打点でのボレー処理。ロブに対する対応力を鍛える。",
+        points:["打点の下に素早く入る","パドルを高くセットしてから打つ","下方向に叩きつけるイメージ"] },
+      { id:27, name:"ローボレー", category:"ボレー", difficulty:"中級",
+        description:"膝下の低い打点でのボレー。ディフェンス力を高めるために不可欠。",
+        points:["膝をしっかり曲げて低い姿勢を取る","パドル面を少し上に向けて持ち上げる","深く返球してポジションを立て直す"] },
+      { id:28, name:"リフレックスボレー", category:"ボレー", difficulty:"上級",
+        description:"至近距離の速いボールに対する反射的なボレー。ハンドバトルに勝つためのドリル。",
+        points:["パドルを身体の中心に構える","目でボールを最後まで追う","振らずにブロックする意識"] },
+      { id:29, name:"アングルボレー", category:"ボレー", difficulty:"上級",
+        description:"鋭い角度をつけたボレーでサイドに打ち抜く。得点力を飛躍的に高める技術。",
+        points:["パドル面をオープンにしてカット気味に","フォロースルーをサイド方向に","相手のポジションを見てコースを変える"] },
+      { id:30, name:"スイングボレー", category:"ボレー", difficulty:"上級",
+        description:"フルスイングで打つ攻撃的なボレー。高いバウンドボールの処理に使う。",
+        points:["テイクバックをしっかり取る","グランドストロークと同じスイング","肩の高さ以上のボールに使う"] },
+
+      // ===== ディンク (31-40) =====
+      { id:31, name:"ストレートディンク", category:"ディンク", difficulty:"初級",
+        description:"ネット前でストレート方向に低く柔らかいショットを打つ基本ディンク練習。",
+        points:["膝を曲げて低い姿勢を取る","手首を固定してパドル全体で運ぶ","ネットの5cm上を通す意識"] },
+      { id:32, name:"クロスコートディンク", category:"ディンク", difficulty:"初級",
+        description:"対角線方向へのディンク。角度をつけて相手をサイドに動かす効果がある。",
+        points:["身体の向きをクロス方向に設定","フォロースルーを対角線方向に","高さを一定に保ちながら角度を出す"] },
+      { id:33, name:"ディンクラリー", category:"ディンク", difficulty:"初級",
+        description:"パートナーとネット前でディンクのラリーを続ける練習。安定性とタッチを磨く。",
+        points:["30球連続ラリーを目標にする","リズムよくテンポを一定に保つ","高さとスピードの安定を優先"] },
+      { id:34, name:"ディンクのコース打ち分け", category:"ディンク", difficulty:"中級",
+        description:"ストレート・クロス・ミドルの3コースにディンクを打ち分ける練習。",
+        points:["毎球コースを変える練習をする","パドル面の角度で方向をコントロール","同じフォームから異なるコースを打つ"] },
+      { id:35, name:"スピンディンク", category:"ディンク", difficulty:"中級",
+        description:"ディンクにサイドスピンやバックスピンをかけ、変化をつける練習。",
+        points:["パドル面をスライスさせてスピンをかける","回転量に応じてタッチを調整","相手が取りにくい変化を生む"] },
+      { id:36, name:"ディンク→アタック切り替え", category:"ディンク", difficulty:"中級",
+        description:"ディンクラリー中に浮いたボールを見逃さずアタックに切り替える判断力を養う。",
+        points:["ネットより高いボールを見極める","コンパクトにスピードアップする","ディンクと同じ構えからアタックする"] },
+      { id:37, name:"プレッシャーディンク", category:"ディンク", difficulty:"上級",
+        description:"相手のディンクが厳しい時に冷静に低く返球する、守備的ディンク練習。",
+        points:["体勢が崩れてもパドル面を安定させる","無理に攻めずまず返すことを優先","足を動かして最適な打点に入る"] },
+      { id:38, name:"バックハンドディンク", category:"ディンク", difficulty:"上級",
+        description:"バックサイドでの精密なディンク技術を磨く。弱点になりやすい部分の強化。",
+        points:["利き手と反対側の肩を前に出す","パドルを身体の前で操作する","手首のスナップを最小限に抑える"] },
+      { id:39, name:"ディンクウォーズ", category:"ディンク", difficulty:"上級",
+        description:"2対2でのディンクラリーをポイント制で行う実戦形式の練習。",
+        points:["ネットより浮かせた方がポイント失う","サイドアウトも失点とする","20点先取で勝敗を決める"] },
+      { id:40, name:"アーンドディンク（移動ディンク）", category:"ディンク", difficulty:"上級",
+        description:"サイドに動きながらディンクを打つ練習。実戦では静止して打てることは少ない。",
+        points:["横移動しながらバランスを保つ","移動方向と逆にディンクを打つ","3歩以内で元のポジションに戻る"] },
+
+      // ===== ドロップショット (41-50) =====
+      { id:41, name:"サードショットドロップ基礎", category:"ドロップショット", difficulty:"初級",
+        description:"サーブ後の3球目をキッチン付近にソフトに落とす基本練習。最重要ショットの一つ。",
+        points:["ベースラインから低い弾道で打つ","膝を使って下から上に運ぶイメージ","ネット上30cmを通過させる"] },
+      { id:42, name:"フォアハンドドロップ", category:"ドロップショット", difficulty:"初級",
+        description:"フォアサイドからのドロップショットの安定性を高める繰り返し練習。",
+        points:["グリップを軽く握ってタッチを出す","スイングスピードをゆっくりに","フォロースルーはターゲット方向に伸ばす"] },
+      { id:43, name:"バックハンドドロップ", category:"ドロップショット", difficulty:"中級",
+        description:"バックサイドからのドロップショット。試合ではフォアより頻度が高いことが多い。",
+        points:["身体の前でボールを捉える","肩の回転を使ってコントロール","手首をロックして安定させる"] },
+      { id:44, name:"ミッドコートドロップ", category:"ドロップショット", difficulty:"中級",
+        description:"コート中央付近からのドロップショット。ベースラインからより距離が短く角度が変わる。",
+        points:["距離に応じてタッチを調整する","ネットまでの距離が近い分精度が必要","より低い弾道で打つ"] },
+      { id:45, name:"ランニングドロップ", category:"ドロップショット", difficulty:"中級",
+        description:"走りながらドロップショットを打つ練習。実戦では移動中に打つ場面が多い。",
+        points:["移動のスピードを落としてからヒット","体重を前足に乗せてバランスを取る","打った後のリカバリーも練習に含める"] },
+      { id:46, name:"クロスコートドロップ", category:"ドロップショット", difficulty:"中級",
+        description:"対角線方向にドロップショットを打つ。ストレートより距離があるため弾道の調整が必要。",
+        points:["ネット上のスペースが広いクロスを活用","距離に応じてスイング幅を調整","相手のポジションを確認してから打つ"] },
+      { id:47, name:"ドロップvsドライブ判断", category:"ドロップショット", difficulty:"上級",
+        description:"状況に応じてドロップかドライブかを瞬時に判断する練習。戦術眼を養う。",
+        points:["相手がネットにいればドロップ優先","相手が後ろならドライブで攻める","ギリギリまで判断を遅らせてフェイク"] },
+      { id:48, name:"リセットドロップ", category:"ドロップショット", difficulty:"上級",
+        description:"相手の強打に対してソフトにキッチンに落としてリセットする高等技術。",
+        points:["相手の打球のパワーを吸収する","グリップを極端に緩めて衝撃を殺す","高い打点からでも低く返す技術"] },
+      { id:49, name:"連続ドロップ&ムーブ", category:"ドロップショット", difficulty:"上級",
+        description:"ドロップショットを打ちながらネットに詰める一連の動きを連続で行う。",
+        points:["ドロップ→2歩前進→スプリットステップ","4球連続で行い最終的にキッチンに到達","次のボールへの準備を常に意識"] },
+      { id:50, name:"スピンドロップ", category:"ドロップショット", difficulty:"上級",
+        description:"バックスピンをかけたドロップショットで、バウンド後に止まるショットを習得。",
+        points:["パドルをボールの下に滑り込ませる","フォロースルーを下方向に取る","バウンド後の減速を意識して練習"] },
+
+      // ===== フットワーク (51-60) =====
+      { id:51, name:"スプリットステップ", category:"フットワーク", difficulty:"初級",
+        description:"相手が打つ直前に軽くジャンプして着地する基本動作。全てのフットワークの土台。",
+        points:["相手のインパクトに合わせてジャンプ","肩幅程度に足を開いて着地する","着地と同時に次の動きに入る"] },
+      { id:52, name:"サイドステップ", category:"フットワーク", difficulty:"初級",
+        description:"横方向への移動を効率的に行うサイドステップの練習。ネット前の守備範囲を広げる。",
+        points:["足をクロスさせない（交差させない）","重心を低く保ったまま移動する","パドルを構えた状態で移動する"] },
+      { id:53, name:"前後フットワーク", category:"フットワーク", difficulty:"初級",
+        description:"ベースラインからキッチンラインまでの前後移動をスムーズに行う練習。",
+        points:["前進は小刻みなステップで","後退はクロスステップを使う","移動中も視線はボールに向ける"] },
+      { id:54, name:"シャドースイング&ムーブ", category:"フットワーク", difficulty:"初級",
+        description:"ボールなしで打つフリをしながら移動するシャドー練習。フォームと動きの連動を強化。",
+        points:["実際の試合をイメージして動く","フォア・バック両方のスイングを入れる","3分間連続で行う"] },
+      { id:55, name:"ラダードリル", category:"フットワーク", difficulty:"中級",
+        description:"アジリティラダーを使った敏捷性トレーニング。クイックネスと足さばきを鍛える。",
+        points:["2イン2アウトを基本パターンに","腕振りも合わせて全身で動く","正確さ優先でスピードを上げていく"] },
+      { id:56, name:"クロスステップ", category:"フットワーク", difficulty:"中級",
+        description:"足を交差させて素早く横に移動するステップ。ワイドボールへの対応に使う。",
+        points:["最初の一歩を大きく出す","体のバランスを崩さないように","戻りのステップも練習に含める"] },
+      { id:57, name:"トランジションゾーンドリル", category:"フットワーク", difficulty:"中級",
+        description:"コート中央の「ノーマンズランド」を素早く通過する練習。この区域に留まるリスクを減らす。",
+        points:["3〜4歩でキッチンラインに到達する","スプリットステップで確実に止まる","ドロップショットを打ちながら行う"] },
+      { id:58, name:"リアクションドリル", category:"フットワーク", difficulty:"上級",
+        description:"ランダムな方向に投げられたボールに反応して動く。反射神経と初動の速さを磨く。",
+        points:["パートナーの手からボールが離れた瞬間に動く","前後左右の4方向に対応する","10球1セットで休憩を挟む"] },
+      { id:59, name:"コーナートゥコーナー", category:"フットワーク", difficulty:"上級",
+        description:"コートの4隅を対角線上に移動しながらボールを打つ高強度フットワーク練習。",
+        points:["各コーナーでショットを1球打つ","移動→スプリットステップ→ショットの流れ","2分間連続で行いスタミナも鍛える"] },
+      { id:60, name:"マルチディレクションドリル", category:"フットワーク", difficulty:"上級",
+        description:"前後左右斜めの8方向にランダムに移動して打つ実戦的なフットワーク。",
+        points:["パートナーが口頭で方向を指示","指示から0.5秒以内に動き出す","各方向で異なるショットを打つ"] },
+
+      // ===== 戦略・ポジショニング (61-70) =====
+      { id:61, name:"キッチンラインキープ", category:"戦略・ポジショニング", difficulty:"初級",
+        description:"ネット前のキッチンライン上にポジションを取り続ける意識を養う練習。",
+        points:["打ったらすぐキッチンラインに戻る","パートナーと横一列に並ぶ","ラインから後ろに下がらない意識"] },
+      { id:62, name:"スタッキング基礎", category:"戦略・ポジショニング", difficulty:"初級",
+        description:"ダブルスでのスタッキングフォーメーションの基本を理解し実践する。",
+        points:["サーブ側・リターン側でのポジションを確認","合図でクロスする動きを練習","フォアハンドを中心にカバーする配置"] },
+      { id:63, name:"ポーチ練習", category:"戦略・ポジショニング", difficulty:"中級",
+        description:"ネット前でパートナー側のボールを積極的にカットする動きの練習。",
+        points:["相手のパドルの向きでコースを予測","1歩踏み込んで横方向に出る","パートナーとの声かけでカバーを確認"] },
+      { id:64, name:"エルネ（アーニー）", category:"戦略・ポジショニング", difficulty:"中級",
+        description:"キッチン外からジャンプしてネット横でボレーする上級テクニックの練習。",
+        points:["キッチン外側を走ってジャンプ","空中でボレーしてキッチン外に着地","タイミングの見極めが最重要"] },
+      { id:65, name:"シフティングドリル", category:"戦略・ポジショニング", difficulty:"中級",
+        description:"ボールの位置に応じてペアが左右にシフトするポジション調整の練習。",
+        points:["ボール側のプレーヤーが基準になる","もう一人が連動して横にずれる","常にコート中央をカバーする位置関係"] },
+      { id:66, name:"センターライン戦略", category:"戦略・ポジショニング", difficulty:"中級",
+        description:"相手ペアの間（センター）を狙うショットの練習。ダブルスでの最も効果的な配球。",
+        points:["2人の間の空間を狙って打つ","相手にコミュニケーションミスを誘う","ストレートとクロスを混ぜて狙う"] },
+      { id:67, name:"2アップ vs 1アップ1バック", category:"戦略・ポジショニング", difficulty:"上級",
+        description:"異なるフォーメーション同士の攻防を練習する。実戦的な戦術理解を深める。",
+        points:["2アップ側はディンクとボレーで攻める","1バック側はドロップで前に出る機会を作る","フォーメーションの長所短所を体感する"] },
+      { id:68, name:"ゾーンディフェンス", category:"戦略・ポジショニング", difficulty:"上級",
+        description:"コートを左右に分けてそれぞれの守備範囲を明確にする練習。",
+        points:["担当エリアの境界を事前に決める","境界付近のボールの処理ルールを共有","フォアカバー・バックカバーを使い分ける"] },
+      { id:69, name:"カウンターアタック", category:"戦略・ポジショニング", difficulty:"上級",
+        description:"相手の攻撃をしのいでカウンターで得点する守備的戦略の練習。",
+        points:["まず確実にブロックで返す","相手の体勢が崩れた瞬間を見逃さない","ディフェンスからの切り替えを速く"] },
+      { id:70, name:"サーブ&ステイバック戦略", category:"戦略・ポジショニング", difficulty:"上級",
+        description:"あえてベースラインに留まり、ドライブ主体で攻める戦略の練習。",
+        points:["強いドライブで相手にプレッシャー","チャンスボールが来たら前に詰める","パートナーが先にネットに出る形も練習"] },
+
+      // ===== ダブルス連携 (71-80) =====
+      { id:71, name:"声かけ練習", category:"ダブルス連携", difficulty:"初級",
+        description:"「マイン」「ユアーズ」の声かけを徹底する基本コミュニケーション練習。",
+        points:["ボールがネットを越えたら即声を出す","センターのボールは事前にルールを決める","練習中は大げさなくらい声を出す"] },
+      { id:72, name:"クロスカバードリル", category:"ダブルス連携", difficulty:"初級",
+        description:"パートナーが横に動いた時に空いたスペースをカバーする動きの練習。",
+        points:["パートナーの動きを常に視野に入れる","パートナーが動いたら反対側にずれる","元のポジションに戻るタイミングも練習"] },
+      { id:73, name:"シンクロムーブメント", category:"ダブルス連携", difficulty:"中級",
+        description:"ペアが常に連動して動くトレーニング。まるで1本の紐で繋がっているように。",
+        points:["お互いの間隔を2〜3mに保つ","一人が動いたら相手も同方向に動く","ボール無しでの動きの確認から始める"] },
+      { id:74, name:"フォーメーションチェンジ", category:"ダブルス連携", difficulty:"中級",
+        description:"ラリー中にポジションを入れ替えるフォーメーションチェンジの練習。",
+        points:["合図を決めて実行する","入れ替わり中のカバーエリアを明確に","スムーズに移行できるまで反復する"] },
+      { id:75, name:"ポーチ&カバー連携", category:"ダブルス連携", difficulty:"中級",
+        description:"一人がポーチに出た時にもう一人がカバーする連携プレーの練習。",
+        points:["ポーチに出る人は声で合図する","カバーする人は空いたスペースに入る","ポーチが失敗した時のリカバリーも練習"] },
+      { id:76, name:"ダブルスサーブ戦略", category:"ダブルス連携", difficulty:"中級",
+        description:"サーブのコースとパートナーの動きを連携させる戦術練習。",
+        points:["サーブのコースに応じたポーチの動き","サインプレーの導入","リターンされた後の展開まで練習"] },
+      { id:77, name:"2対1ドリル", category:"ダブルス連携", difficulty:"上級",
+        description:"2人で1人に対してプレーする練習。連携の質を高め、1人側はディフェンス力を強化。",
+        points:["2人側はコミュニケーションを重視","1人側はコート全体をカバーする","役割を交代しながら行う"] },
+      { id:78, name:"ブラインドサイドアタック", category:"ダブルス連携", difficulty:"上級",
+        description:"相手の死角を突く配球をペアで実行する高度な連携練習。",
+        points:["相手の視線をボール以外に向けさせる","パートナーと交互にプレッシャーをかける","フェイントとの組み合わせ"] },
+      { id:79, name:"サードショット連携", category:"ダブルス連携", difficulty:"上級",
+        description:"3球目のショット選択をパートナーと連携して行う戦術練習。",
+        points:["ドロップかドライブかをペアで判断","打つ人がショット選択を声で伝える","もう一人は選択に応じたポジションを取る"] },
+      { id:80, name:"ゲームプラン実行", category:"ダブルス連携", difficulty:"上級",
+        description:"事前に決めた戦略をペアで実行する実戦形式のトレーニング。",
+        points:["試合前に3つの戦略を決める","各戦略を3ゲームずつ試す","うまくいった戦略を試合で使う判断力を養う"] },
+
+      // ===== メンタル・試合運び (81-90) =====
+      { id:81, name:"ルーティン構築", category:"メンタル・試合運び", difficulty:"初級",
+        description:"サーブ前・リターン前のルーティンを決めて毎回実行する習慣をつける練習。",
+        points:["深呼吸→ボール確認→ターゲット確認の流れ","毎回同じ手順を繰り返す","ルーティンは3秒以内に収める"] },
+      { id:82, name:"ポイント間の切り替え", category:"メンタル・試合運び", difficulty:"初級",
+        description:"ポイントを失った後にすぐ気持ちを切り替える練習。10秒ルールを身につける。",
+        points:["ミス後は10秒以内に次のポイントに集中","パドルを持ち替える動作でリセット","「次の1球」だけに意識を向ける"] },
+      { id:83, name:"スコアコール習慣", category:"メンタル・試合運び", difficulty:"初級",
+        description:"スコアを正確にコールし続ける練習。集中力維持と冷静さの基盤。",
+        points:["サーブ前に必ずスコアを確認する","声に出してコールする","相手にもスコア確認を促す"] },
+      { id:84, name:"プレッシャーポイント練習", category:"メンタル・試合運び", difficulty:"中級",
+        description:"9-9や10-10などの緊迫した場面を模擬して繰り返し練習する。",
+        points:["常にゲームポイントの設定で練習","プレッシャー下でもルーティンを崩さない","勝敗に関わらず冷静なプレーを評価する"] },
+      { id:85, name:"タイムアウト判断", category:"メンタル・試合運び", difficulty:"中級",
+        description:"試合中のタイムアウトを適切なタイミングで使う判断力を養う練習。",
+        points:["相手の流れが続いている時に使う","自分たちのミスが連続した時も有効","タイムアウト中の話し合い内容を決めておく"] },
+      { id:86, name:"ペース配分練習", category:"メンタル・試合運び", difficulty:"中級",
+        description:"試合を通じた体力とメンタルの配分を意識した練習。長い試合に耐える力を養う。",
+        points:["序盤は確実なプレーでリズムを作る","中盤で攻めるタイミングを見極める","終盤に向けて体力を温存する意識"] },
+      { id:87, name:"セルフトーク訓練", category:"メンタル・試合運び", difficulty:"中級",
+        description:"試合中のポジティブなセルフトーク（自己対話）を身につける練習。",
+        points:["「できる」「集中」などの短い言葉を使う","ネガティブな独り言を意識的に止める","良いプレーの後に自分を褒める癖をつける"] },
+      { id:88, name:"逆境シミュレーション", category:"メンタル・試合運び", difficulty:"上級",
+        description:"0-5ビハインドからスタートし逆転を目指す練習。諦めない心を鍛える。",
+        points:["まず1点ずつ取り返す意識を持つ","ショットの選択を慎重にする","相手のプレッシャーを利用する発想"] },
+      { id:89, name:"マッチプレー分析", category:"メンタル・試合運び", difficulty:"上級",
+        description:"試合後に自分のプレーを振り返り、改善点を明確にする分析練習。",
+        points:["ミスの種類（強制・非強制）を分類","各ゲームの転換点を特定する","次の試合への具体的な目標を設定"] },
+      { id:90, name:"メンタルリハーサル", category:"メンタル・試合運び", difficulty:"上級",
+        description:"試合前にイメージトレーニングで理想のプレーを脳内で再現する練習。",
+        points:["目を閉じて試合の場面を具体的にイメージ","成功するショットの感覚を思い出す","5分間の集中したビジュアライゼーション"] },
+
+      // ===== ウォームアップ・クールダウン (91-100) =====
+      { id:91, name:"ダイナミックストレッチ", category:"ウォームアップ", difficulty:"初級",
+        description:"試合前の動的ストレッチで全身をほぐす。怪我の予防と可動域の確保。",
+        points:["レッグスイング・アームサークルを各10回","股関節の回旋運動を入れる","ゆっくりから徐々にスピードを上げる"] },
+      { id:92, name:"ミニラリーウォームアップ", category:"ウォームアップ", difficulty:"初級",
+        description:"サービスボックス内でのミニラリーで感覚を確認するウォームアップ。",
+        points:["ソフトタッチでボールの感触を確認","フォアとバック両方を使う","5分間で十分にウォーム状態にする"] },
+      { id:93, name:"ボレーボレーウォームアップ", category:"ウォームアップ", difficulty:"初級",
+        description:"ネットを挟んで互いにボレーを打ち合うウォームアップ。反応速度を上げる。",
+        points:["最初はゆっくりしたペースで始める","徐々にスピードを上げていく","左右上下にバランスよく打つ"] },
+      { id:94, name:"フットワークウォームアップ", category:"ウォームアップ", difficulty:"初級",
+        description:"ライン上を使った軽いフットワークドリルで下半身を温める。",
+        points:["サイドステップでラインに沿って移動","カリオカステップを取り入れる","2〜3分間の軽い動きから始める"] },
+      { id:95, name:"ドリンクブレーク＆チェックイン", category:"ウォームアップ", difficulty:"初級",
+        description:"練習の合間に水分補給と体調確認を行う習慣をつけるためのルーティン。",
+        points:["15分ごとに水分補給の時間を取る","パートナーと体調を確認し合う","無理をしないで休憩を取る文化を作る"] },
+      { id:96, name:"ターゲットウォームアップ", category:"ウォームアップ", difficulty:"中級",
+        description:"コート上の目標にボールを当てるゲーム形式のウォームアップ。楽しみながら精度を高める。",
+        points:["コーン4つをターゲットに配置","各ターゲットに当てたらポイント","チーム対抗にしてモチベーションアップ"] },
+      { id:97, name:"スピードアップドリル", category:"ウォームアップ", difficulty:"中級",
+        description:"徐々にテンポを上げていくラリー形式のウォームアップ。試合のペースに身体を慣らす。",
+        points:["最初は50%のスピードで開始","30秒ごとにペースを上げる","最大スピードで30秒打ったら終了"] },
+      { id:98, name:"全ショット確認ルーティン", category:"ウォームアップ", difficulty:"中級",
+        description:"サーブ・リターン・ドロップ・ディンク・ボレーを順番に確認するウォームアップ。",
+        points:["各ショット5球ずつ打つ","苦手なショットは追加で練習","10分以内に全ショットを確認する"] },
+      { id:99, name:"クールダウンストレッチ", category:"ウォームアップ", difficulty:"初級",
+        description:"練習後の静的ストレッチで筋肉をほぐし、疲労回復を促進する。",
+        points:["各部位15〜30秒ずつ伸ばす","肩・腕・股関節・ハムストリングを重点的に","呼吸を止めずにゆっくり伸ばす"] },
+      { id:100, name:"振り返りジャーナル", category:"ウォームアップ", difficulty:"上級",
+        description:"練習後に今日の良かった点・改善点・次の目標を書き出す振り返り習慣。",
+        points:["良かった点を3つ書く","改善が必要な点を1つ書く","次回の練習で取り組む具体的な目標を書く"] }
+    ];
+
+    // === YouTube search map ===
+    const catSearch = {
+      "サーブ": "pickleball serve drill",
+      "リターン": "pickleball return drill",
+      "ボレー": "pickleball volley drill",
+      "ディンク": "pickleball dink drill",
+      "ドロップショット": "pickleball third shot drop",
+      "フットワーク": "pickleball footwork drill",
+      "戦略・ポジショニング": "pickleball strategy positioning",
+      "ダブルス連携": "pickleball doubles drill",
+      "メンタル・試合運び": "pickleball mental game",
+      "ウォームアップ": "pickleball warmup drill"
+    };
+
+    // === Category emoji map ===
+    const catEmoji = {
+      "サーブ":"🎯","リターン":"↩️","ボレー":"⚡","ディンク":"🎾","ドロップショット":"🪂",
+      "フットワーク":"👟","戦略・ポジショニング":"🧠","ダブルス連携":"🤝","メンタル・試合運び":"🧘","ウォームアップ":"🔥"
+    };
+
+    // === State ===
+    let currentCategory = "すべて";
+    let currentDifficulty = "すべて";
+    let searchQuery = "";
+
+    // === DOM ===
+    const grid = document.getElementById("drillsGrid");
+    const resultsEl = document.getElementById("resultsCount");
+    const searchInput = document.getElementById("searchInput");
+    const catBtns = document.querySelectorAll("#categoryFilters .filter-btn");
+    const diffBtns = document.querySelectorAll("#diffFilters .filter-btn");
+    const filterBar = document.querySelector(".filter-bar");
+    const backToTop = document.getElementById("backToTop");
+
+    // === Filter ===
+    function filterDrills() {
+      return drills.filter(d => {
+        const mc = currentCategory === "すべて" || d.category === currentCategory;
+        const md = currentDifficulty === "すべて" || d.difficulty === currentDifficulty;
+        const ms = searchQuery === "" ||
+          d.name.includes(searchQuery) ||
+          d.description.includes(searchQuery) ||
+          d.category.includes(searchQuery) ||
+          d.points.some(p => p.includes(searchQuery));
+        return mc && md && ms;
+      });
+    }
+
+    // === Render ===
+    function renderDrills(list) {
+      if (list.length === 0) {
+        grid.innerHTML = `<div class="no-results">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          <p>条件に一致するドリルが見つかりませんでした</p>
+        </div>`;
+        resultsEl.textContent = "0件のドリルが見つかりました";
+        return;
+      }
+
+      resultsEl.textContent = `${list.length}件のドリルが見つかりました`;
+
+      grid.innerHTML = list.map(d => {
+        const sq = encodeURIComponent((catSearch[d.category] || "pickleball drill") + " shorts");
+        const ytUrl = `https://www.youtube.com/results?search_query=${sq}&sp=EgIYAQ%3D%3D`;
+        return `
+        <div class="drill-card" data-category="${d.category}">
+          <div class="card-header">
+            <span class="category-badge">${catEmoji[d.category] || ""} ${d.category}</span>
+            <span class="diff-badge ${d.difficulty}">${d.difficulty}</span>
+          </div>
+          <div class="card-body">
+            <h3>${d.name}</h3>
+            <p class="desc">${d.description}</p>
+            <ul class="card-points">
+              ${d.points.map(p => `<li>${p}</li>`).join("")}
+            </ul>
+          </div>
+          <div class="drill-number">#${String(d.id).padStart(3,"0")}</div>
+          <a class="yt-link" href="${ytUrl}" target="_blank" rel="noopener noreferrer">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8zM9.75 15.5v-7L15.5 12l-5.75 3.5z"/></svg>
+            <span class="yt-link-text">
+              YouTube Shorts で見る
+              <span class="yt-link-sub">${catSearch[d.category] || "pickleball drill"}</span>
+            </span>
+          </a>
+        </div>`;
+      }).join("");
+
+      observeCards();
+    }
+
+    // === Intersection Observer ===
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add("visible"), i * 30);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.05 });
+
+    function observeCards() {
+      document.querySelectorAll(".drill-card").forEach(card => observer.observe(card));
+    }
+
+    // === Events ===
+    catBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        catBtns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentCategory = btn.dataset.cat;
+        renderDrills(filterDrills());
+      });
+    });
+
+    diffBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        diffBtns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentDifficulty = btn.dataset.diff;
+        renderDrills(filterDrills());
+      });
+    });
+
+    let debounce;
+    searchInput.addEventListener("input", () => {
+      clearTimeout(debounce);
+      debounce = setTimeout(() => {
+        searchQuery = searchInput.value.trim();
+        renderDrills(filterDrills());
+      }, 200);
+    });
+
+    // === Sticky shadow ===
+    window.addEventListener("scroll", () => {
+      filterBar.classList.toggle("scrolled", window.scrollY > 100);
+      backToTop.classList.toggle("show", window.scrollY > 600);
+    });
+
+    backToTop.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // === Init ===
+    renderDrills(drills);
+  </script>
+</body>
+</html>
